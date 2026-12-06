@@ -20,6 +20,7 @@ Repository ini saya gunakan untuk menyimpan tugas dan latihan praktikum Pemrogra
 | 4 | Python Dasar | [Penghitung BMI, Nilai Mahasiswa, dan Modul Matematika](Syehabudin_124140102_pertemuan4/README.md) |
 | 5 | Python OOP | [Sistem Manajemen Perpustakaan Sederhana](Syehabudin_124140102_pertemuan5/README.md) |
 | 6 | Pyramid Framework | [REST API Manajemen Mahasiswa dan Matakuliah](Syehabudin_124140102_pertemuan6/README.md) |
+| 7 | SQLAlchemy dan Alembic | [REST API Perpustakaan (Author dan Book)](Syehabudin_124140102_pertemuan7/README.md) |
 
 ## Pertemuan 1
 
@@ -111,3 +112,19 @@ Validasi diterapkan pada setiap endpoint. Field wajib yang kosong menghasilkan s
 2. Buat database `pyramid_mahasiswa`, lalu ikuti langkah instalasi dan migrasi di README pertemuan 6.
 3. Buka terminal di folder `Syehabudin_124140102_pertemuan6`, lalu jalankan `pserve development.ini --reload`.
 4. Server berjalan di `http://localhost:6543`.
+
+## Pertemuan 7
+
+Pada pertemuan ini, saya membuat REST API perpustakaan menggunakan Pyramid, SQLAlchemy, dan PostgreSQL. API ini mengelola data penulis (Author) dan buku (Book) dengan relasi one-to-many, jadi satu penulis bisa punya banyak buku dan data author ikut menampilkan daftar bukunya. Operasi GET, POST, PUT, dan DELETE tersedia untuk masing-masing entitas, dan struktur tabelnya dibuat lewat migrasi Alembic.
+
+Validasi memakai Marshmallow, sedangkan logika bisnis dipisahkan ke service layer. Author dengan email yang sama, buku dengan ISBN yang sama, dan buku dengan author yang tidak ada akan ditolak dengan status 400, sedangkan data yang tidak ditemukan menghasilkan status 404. Pengujian dilakukan dengan 5 unit test pytest yang berjalan di SQLite.
+
+- [Folder tugas](Syehabudin_124140102_pertemuan7/)
+- [Dokumentasi lengkap dan screenshot pengujian](Syehabudin_124140102_pertemuan7/README.md)
+
+### Cara menjalankan pertemuan 7
+
+1. Pastikan Python 3.10 atau lebih baru dan PostgreSQL sudah terpasang.
+2. Buat database `library_api_db` dan file `.env`, lalu ikuti langkah instalasi dan migrasi di README pertemuan 7.
+3. Buka terminal di folder `Syehabudin_124140102_pertemuan7`, lalu jalankan `pserve development.ini --reload`.
+4. Server berjalan di `http://localhost:6543`. Untuk menjalankan test, gunakan `pytest tests/test_api.py -v`.
